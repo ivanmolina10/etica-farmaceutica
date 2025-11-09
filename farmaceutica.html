@@ -1,55 +1,80 @@
-﻿<!DOCTYPE html>
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome file</title>
-  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+    <meta charset="UTF-8">
+    <title>Consola Ética Farmacéutica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        select, input[type=checkbox] {
+            margin-top: 5px;
+        }
+        #resultado {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+        }
+        a {
+            color: #1a73e8;
+        }
+    </style>
 </head>
+<body>
+    <h1>Consola Ética Farmacéutica</h1>
 
-<body class="stackedit">
-  <div class="stackedit__html">
+    <label for="formato">Formato del informe:</label>
+    <select id="formato">
+        <option value="breve">Breve</option>
+        <option value="extenso">Extenso</option>
+    </select>
 
+    <label for="metodo">Metodología ética:</label>
+    <select id="metodo">
+        <option value="utilitarista">Perspectiva utilitarista</option>
+        <option value="deontologica">Perspectiva deontológica</option>
+        <option value="virtudes">Perspectiva de virtudes</option>
+    </select>
 
+    <label>
+        <input type="checkbox" id="implicaciones"> Añadir implicaciones legales y económicas
+    </label>
 
+    <button onclick="generarInforme()">Generar informe</button>
 
-<title>Evaluación Ética de Casos Farmacéuticos</title>
+    <div id="resultado"></div>
 
+    <script>
+        function generarInforme() {
+            const formato = document.getElementById("formato").value;
+            const metodo = document.getElementById("metodo").value;
+            const implicaciones = document.getElementById("implicaciones").checked;
 
+            let texto = `<strong>Informe Ético:</strong><br>`;
+            texto += `Formato: ${formato}<br>`;
+            texto += `Metodología: ${metodo}<br>`;
+            texto += implicaciones ? "Incluye implicaciones legales y económicas.<br>" : "No incluye implicaciones legales y económicas.<br>";
 
-<h1>Evaluación Ética de Casos Farmacéuticos</h1>
-<p>Seleccione opciones para generar el informe ético personalizado.</p>
-<div class="selector">
-    <label>Seleccionar caso:</label><br>
-    
-        Caso 1: Gasto de la industria farmacéutica en cabildeo
-        Caso 2: ¿Sobremedicación contra el dolor?
-    <br><br>
-<pre><code>&lt;label for="formato"&gt;Formato del informe:&lt;/label&gt;&lt;br&gt;
-&lt;select id="formato"&gt;
-    &lt;option value="breve"&gt;Breve&lt;/option&gt;
-    &lt;option value="extenso"&gt;Extenso&lt;/option&gt;
-&lt;/select&gt;&lt;br&gt;&lt;br&gt;
+            texto += `<br><strong>Casos de referencia:</strong><br>`;
+            texto += `1. Gasto de la industria farmacéutica en cabildeo - <a href="https://www.example.com/caso1" target="_blank">Más info</a><br>`;
+            texto += `2. Sobremedicación contra el dolor - <a href="https://www.example.com/caso2" target="_blank">Más info</a>`;
 
-&lt;label for="metodologia"&gt;Metodología ética:&lt;/label&gt;&lt;br&gt;
-&lt;select id="metodologia"&gt;
-    &lt;option value="utilitarista"&gt;Perspectiva utilitarista&lt;/option&gt;
-    &lt;option value="deontologica"&gt;Perspectiva deontológica&lt;/option&gt;
-    &lt;option value="virtud"&gt;Ética de la virtud&lt;/option&gt;
-&lt;/select&gt;&lt;br&gt;&lt;br&gt;
-
-&lt;label&gt;&lt;input type="checkbox" id="implicaciones"&gt; Incluir implicaciones legales y económicas&lt;/label&gt;&lt;br&gt;&lt;br&gt;
-
-&lt;button onclick="generarInforme()"&gt;Generar informe&lt;/button&gt;
-</code></pre>
-</div>
-<div class="resultado" id="resultado"></div>
-<footer>© 2025 - Evaluación Ética Generada con GPT-5</footer>
-
-
-
-</div>
+            document.getElementById("resultado").innerHTML = texto;
+        }
+    </script>
 </body>
-
 </html>
